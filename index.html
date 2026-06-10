@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trigonometrie Trainer: Aufgabe 5</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .math-font { font-family: "Times New Roman", Times, serif; }
+        .fade-in { animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen p-4 md:p-8 font-sans">
+
+    <div class="max-w-6xl mx-auto bg-white shadow-xl rounded-2xl overflow-hidden flex flex-col md:flex-row">
+        
+        <div class="md:w-5/12 bg-gray-50 border-r border-gray-200 p-6 flex flex-col">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">Das Sinussatz-Problem</h2>
+            <p class="text-gray-600 text-sm mb-6">
+                Lina hat das Problem, dass die Rechnung <span class="math-font">44,4°</span> liefert, die Zeichnung aber einen deutlich stumpferen Winkel zeigt.
+            </p>
+            <div class="flex-grow flex items-center justify-center bg-white rounded-xl shadow-inner border border-gray-200 p-4">
+                <canvas id="triangleCanvas" width="400" height="250" class="w-full"></canvas>
+            </div>
+            <div class="mt-4 text-center text-sm text-gray-500 font-sans italic">
+                Zwei Dreiecke passen zu den Werten: <br>Ein spitzes (hell) und ein stumpfes (dunkel).
+            </div>
+        </div>
+
+        <div class="md:w-7/12 p-8 overflow-y-auto">
+            <h1 class="text-3xl font-bold text-gray-900 mb-6">Aufgabe 5: Wo liegt der Fehler?</h1>
+            
+            <div class="space-y-6 text-gray-700 leading-relaxed">
+                <div class="bg-blue-50 border-l-4 border-blue-600 p-4">
+                    <p><strong>Die Falle:</strong> Der Sinus einer Zahl ist im ersten und zweiten Quadranten positiv. Der Taschenrechner ist darauf programmiert, dir immer nur den spitzen Winkel (<span class="math-font">&lt; 90°</span>) auszugeben.</p>
+                </div>
+
+                <div class="bg-gray-50 p-6 rounded-lg border math-font text-xl">
+                    <p class="mb-4 font-sans text-sm text-gray-600 font-bold uppercase tracking-wider">Der Lösungsweg:</p>
+                    <div class="flex items-center mb-6">
+                        <span class="inline-flex flex-col items-center mx-2 font-bold text-blue-700">
+                           <span class="border-b border-blue-700 px-1">sin(γ)</span>
+                           <span>7 cm</span>
+                        </span>
+                        <span>=</span>
+                        <span class="inline-flex flex-col items-center mx-2">
+                           <span class="border-b border-gray-800 px-1">sin(30°)</span>
+                           <span>5 cm</span>
+                        </span>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <span class="italic">sin(γ)</span> = 
+                        <span class="inline-flex flex-col items-center align-middle mx-1">
+                            <span class="border-b border-gray-800 px-1">0,5 · 7</span>
+                            <span>5</span>
+                        </span> = 0,7
+                    </div>
+                    
+                    <div class="text-gray-800 border-t pt-4">
+                        Taschenrechner liefert: γ<sub class="text-sm">1</sub> = 44,4°
+                    </div>
+                </div>
+
+                <div class="bg-yellow-50 border-l-4 border-yellow-500 p-4">
+                    <p class="font-bold mb-2">Aufgabe an dich:</p>
+                    <p>Warum zeigt die Zeichnung einen stumpfen Winkel? Formuliere selbst einen Merksatz, wie du beim nächsten Mal sicherstellst, dass du nicht auf den "spitzen" Wert des Taschenrechners hereinfällst.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('triangleCanvas');
+        const ctx = canvas.getContext('2d');
+
+        function draw() {
+            ctx.clearRect(0, 0, 400, 250);
+            const A = {x: 50, y: 200};
+            const B = {x: 250, y: 200};
+            const C1 = {x: 180, y: 100};
+            const C2 = {x: 80, y: 100};
+
+            ctx.beginPath();
+            ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y); ctx.lineTo(C2.x, C2.y); ctx.closePath();
+            ctx.fillStyle = 'rgba(30, 58, 138, 0.2)'; ctx.fill();
+            ctx.strokeStyle = '#1e3a8a'; ctx.lineWidth = 3; ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y); ctx.lineTo(C1.x, C1.y); ctx.closePath();
+            ctx.strokeStyle = '#9ca3af'; ctx.lineWidth = 1; ctx.setLineDash([5,5]); ctx.stroke();
+            
+            ctx.fillStyle = '#000'; ctx.font = 'bold 16px serif';
+            ctx.fillText('A', A.x - 15, A.y + 20);
+            ctx.fillText('B', B.x + 5, B.y + 20);
+            ctx.fillText('C', C2.x - 15, C2.y - 10);
+        }
+        draw();
+    </script>
+</body>
+</html>
